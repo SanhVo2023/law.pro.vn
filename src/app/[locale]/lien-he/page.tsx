@@ -52,7 +52,7 @@ const COPY = {
     description:
       'Send an enquiry to Jurion & Partners through The Jurion Review, or call the Legal Consultation Center on (+84) 903 419 479.',
     standfirst:
-      'The Jurion Review is the legal analysis journal of Jurion & Partners. If you would like a lawyer to look at a specific matter, leave your details below.',
+      'The Jurion Review is the legal analysis review of Jurion & Partners. If you would like a lawyer to look at a specific matter, leave your details below.',
     formLabel: 'Enquiry form',
     stepsKicker: 'After you send it',
     steps: [

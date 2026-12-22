@@ -26,8 +26,8 @@ export async function generateMetadata({
     // homepage meta description.
     description:
       locale === 'vi'
-        ? 'Tác giả và cộng tác viên của The Jurion Review — luật sư hành nghề và chuyên gia pháp lý viết về pháp luật Việt Nam.'
-        : 'Meet the authors and contributing editors of The Jurion Review — practising lawyers and legal experts writing on Vietnamese law.',
+        ? 'Tác giả của The Jurion Review: các luật sư và nhân sự chuyên môn pháp lý của Công ty Luật Jurion & Partners, cùng các cộng tác viên chuyên môn khi phù hợp.'
+        : 'Authors of The Jurion Review: lawyers and legal professionals of Jurion & Partners, together with specialist contributors where appropriate.',
     alternates: {
       canonical: `${SITE_URL}/${locale}${path}`,
       languages: { vi: `${SITE_URL}/vi/tac-gia`, en: `${SITE_URL}/en/authors` },
@@ -67,8 +67,8 @@ export default async function AuthorsIndex({
           </h1>
           <p className="mt-7 max-w-3xl deck text-xl md:text-2xl">
             {locale === 'vi'
-              ? 'Tác giả và cộng tác viên đóng góp phân tích chuyên sâu cho The Jurion Review — luật sư hành nghề, chuyên gia pháp lý và giảng viên luật.'
-              : 'Authors and contributing editors at The Jurion Review — practising lawyers, legal experts, and academic contributors.'}
+              ? 'Tác giả của The Jurion Review gồm các luật sư và nhân sự chuyên môn pháp lý của Công ty Luật Jurion & Partners, cùng các cộng tác viên chuyên môn khi phù hợp.'
+              : 'The authors of The Jurion Review are lawyers and legal professionals of Jurion & Partners, together with specialist contributors where appropriate.'}
           </p>
           <div className="mt-10 relative w-full aspect-[21/9] max-h-[320px] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
             <Image

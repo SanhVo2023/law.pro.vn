@@ -166,7 +166,7 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
       <section className="wrap py-16">
         <div className="mb-10 border-b border-[var(--color-line)] pb-4 flex items-baseline justify-between gap-4">
           <h2 className="font-[family-name:var(--font-cormorant)] text-3xl md:text-4xl text-[var(--color-ink)]">
-            {locale === 'vi' ? 'Bài viết đã đăng' : 'Published analysis'}
+            {locale === 'vi' ? 'Bài viết đã đăng' : 'Posted analysis'}
           </h2>
           {articles.length > 0 ? (
             <p className="eyebrow text-[var(--color-burgundy)]">
@@ -182,8 +182,8 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
           <div className="max-w-2xl border-l-4 border-[var(--color-gold)] bg-[var(--color-parchment)] px-6 py-6">
             <p className="font-[family-name:var(--font-cormorant)] italic text-lg leading-relaxed text-[var(--color-ink-muted)]">
               {locale === 'vi'
-                ? 'Bài phân tích trên chuyên trang được đăng dưới byline “Ban biên tập Jurion & Partners” và được rà soát biên tập trước khi đăng. Phần này sẽ cập nhật khi có bài viết do tác giả trực tiếp chấp bút.'
-                : 'Analysis on this review is published under the “Jurion & Partners Editorial Team” byline and is reviewed by our editorial team before it is posted. This section will fill in as the author personally bylines pieces.'}
+                ? 'Các bài phân tích trên chuyên trang được đăng dưới tên “Ban biên tập Jurion & Partners”. Phần này sẽ được cập nhật khi có bài viết do tác giả trực tiếp chấp bút.'
+                : 'Analysis on this review appears under the name “Jurion & Partners Editorial Team”. This section will be updated when the author writes a piece under their own name.'}
             </p>
             <Link
               href={{ pathname: '/tac-gia/[slug]', params: { slug: 'editorial-team' } }}

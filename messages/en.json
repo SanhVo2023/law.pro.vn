@@ -21,7 +21,7 @@
   "common": {
     "readMore": "Read more",
     "readingTime": "{minutes} min read",
-    "publishedOn": "Published {date}",
+    "publishedOn": "Posted {date}",
     "byAuthor": "by {name}",
     "keyTakeaways": "Key Takeaways",
     "relatedArticles": "Related articles",
@@ -47,7 +47,7 @@
   },
   "footer": {
     "brand": "The Jurion Review",
-    "brandDescription": "The Jurion Review is the legal analysis publication of Jurion & Partners, formerly known as Apolo Lawyers. It publishes in-depth analysis for reference by legal practitioners.",
+    "brandDescription": "The Jurion Review is the legal analysis review of Jurion & Partners, formerly known as Apolo Lawyers. It provides in-depth analysis for reference by legal practitioners.",
     "ecosystemHeading": "Jurion & Partners ecosystem",
     "sectionsHeading": "Sections",
     "aboutHeading": "About the review",

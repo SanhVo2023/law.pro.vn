@@ -60,8 +60,8 @@ export const SECTIONS: Section[] = [
     hub: { vi: '/ky-nang-tranh-tung', en: '/procedural-practice-vietnam' },
     navKey: 'litigationSkills',
     description: {
-      vi: 'Kỹ năng tranh tụng tại tòa — trình bày, hỏi và đối chất, viết bản luận cứ, đàm phán hòa giải, quản lý thời hiệu tố tụng.',
-      en: 'Courtroom advocacy skills — oral presentation, examination and cross-examination, written argument, negotiation and mediation, and timeline management.',
+      vi: 'Phân tích kỹ năng tranh tụng tại phiên tòa, gồm trình bày và tranh luận, xét hỏi nhân chứng, phản bác lập luận của đối phương, viết bản luận cứ và thuyết phục hội đồng xét xử.',
+      en: 'Analysis of courtroom advocacy skills, including oral argument, witness examination, rebutting opposing arguments, writing legal briefs and persuading the trial panel.',
     },
     ogFilename: 'og-ky-nang-tranh-tung.webp',
     thumbFilename: 'thumb-template-ky-nang-tranh-tung.webp',
@@ -85,10 +85,9 @@ export const SECTIONS: Section[] = [
     navKey: 'caseCommentary',
     description: {
       vi: 'Bình luận và phân tích các bản án tiêu biểu tại Việt Nam — tranh chấp hợp đồng, lao động, đất đai, hôn nhân gia đình, doanh nghiệp. Bài viết có tính tham khảo, tên cá nhân (nếu có) chỉ mang tính minh họa.',
-      en: 'Commentary and analysis of notable Vietnamese judgments — contract, labour, land, family, and corporate disputes. Each piece works from a verifiable ruling (number, date, court) and engages with how the court reasoned, where the precedent sits, and what counsel can take into practice. Reference only; any names mentioned are illustrative.',
+      en: 'Commentary and analysis of notable Vietnamese judgments — contract, labour, land, family and corporate disputes. For reference only; any names mentioned are illustrative.',
     },
-    // QA-LPRO-055: the long-form description above is ~345 chars — far past the
-    // ~160-char SERP limit — so the meta description uses this trimmed variant.
+    // QA-LPRO-055: the meta description uses this trimmed variant.
     metaDescription: {
       vi: 'Bình luận các bản án tiêu biểu tại Việt Nam — hợp đồng, lao động, đất đai, hôn nhân gia đình, doanh nghiệp — kèm lập luận của tòa và bài học thực tiễn.',
       en: "Commentary on notable Vietnamese judgments — contract, labour, land, family and corporate disputes — with the ruling, the court's reasoning, and practice takeaways.",
