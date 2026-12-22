@@ -5,9 +5,8 @@ import { listAllArticleSlugs, listAuthors } from '@/lib/queries'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
-// ISR (QA-LPRO-010): regenerate the sitemap hourly instead of hitting the DB
-// on every crawler fetch.
-export const revalidate = 3600
+// Read current publication status; withdrawal must not depend on cache delivery.
+export const dynamic = 'force-dynamic'
 
 // Map category slug (== sectionKey-like VI slug) → SECTIONS entry so we
 // can build the right hub prefix per locale.
@@ -19,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
   const entries: MetadataRoute.Sitemap = []
 
-  // 1. Home + 6 hubs + authors-index — per locale
+  // 1. Home + 6 hubs + authors-index + privacy policy + contact, per locale
   for (const locale of routing.locales) {
     entries.push({
       url: `${SITE_URL}/${locale}`,
@@ -55,6 +54,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
       alternates: {
         languages: { vi: `${SITE_URL}/vi/tac-gia`, en: `${SITE_URL}/en/authors` },
+      },
+    })
+
+    entries.push({
+      url: `${SITE_URL}/${locale}${locale === 'vi' ? '/chinh-sach-bao-mat' : '/privacy-policy'}`,
+      lastModified: new Date('2026-11-30'),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+      alternates: {
+        languages: { vi: `${SITE_URL}/vi/chinh-sach-bao-mat`, en: `${SITE_URL}/en/privacy-policy` },
+      },
+    })
+
+    entries.push({
+      url: `${SITE_URL}/${locale}${locale === 'vi' ? '/lien-he' : '/contact'}`,
+      lastModified: new Date('2026-11-30'),
+      changeFrequency: 'yearly',
+      priority: 0.5,
+      alternates: {
+        languages: { vi: `${SITE_URL}/vi/lien-he`, en: `${SITE_URL}/en/contact` },
       },
     })
   }

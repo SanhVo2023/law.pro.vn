@@ -4,47 +4,70 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/generate-r2-map.mjs",
-    "prebuild": "node scripts/generate-r2-map.mjs",
+    "prebuild": "npm run generate:r2-map && npm run cf:types",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "patch-package",
     "generate:types": "payload generate:types",
     "generate:r2-map": "node scripts/generate-r2-map.mjs",
     "migrate:status": "payload migrate:status",
-    "migrate": "payload migrate"
+    "migrate": "payload migrate",
+    "build:cf": "node scripts/build-cloudflare.mjs",
+    "preview:cf": "opennextjs-cloudflare preview",
+    "deploy:cf": "npm run build:cf -- --env production && opennextjs-cloudflare deploy --env production",
+    "cf:types": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "db:migrate:create": "payload migrate:create",
+    "generate:importmap": "payload generate:importmap",
+    "test:cloudflare": "npm run generate:r2-map && tsx scripts/verify-cloudflare.mts",
+    "test:worker": "node scripts/verify-worker.mjs",
+    "test:cms-email": "tsx scripts/verify-cms-email.mts",
+    "test:cms-email:worker": "node scripts/verify-cms-email-worker.mjs",
+    "test:contacts": "node --experimental-strip-types --test scripts/contact.test.mjs"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "^3.81.0",
-    "@payloadcms/next": "^3.81.0",
-    "@payloadcms/plugin-seo": "^3.81.0",
-    "@payloadcms/richtext-lexical": "^3.81.0",
-    "@payloadcms/storage-s3": "^3.84.1",
-    "@payloadcms/ui": "^3.81.0",
-    "@tailwindcss/typography": "^0.5.15",
+    "@opennextjs/cloudflare": "1.20.12",
+    "@payloadcms/db-d1-sqlite": "3.91.0",
+    "@payloadcms/next": "3.91.0",
+    "@payloadcms/plugin-seo": "3.91.0",
+    "@payloadcms/richtext-lexical": "3.91.0",
+    "@payloadcms/storage-r2": "3.91.0",
+    "@payloadcms/ui": "3.91.0",
+    "drizzle-orm": "0.45.2",
     "framer-motion": "^12.38.0",
     "graphql": "^16.13.2",
     "gsap": "^3.14.2",
-    "next": "16.2.2",
+    "next": "16.4.6",
     "next-intl": "^4.9.1",
-    "payload": "^3.81.0",
+    "payload": "3.91.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "schema-dts": "^2.0.0",
-    "sharp": "^0.34.5"
+    "schema-dts": "^2.0.0"
   },
   "devDependencies": {
-    "@netlify/plugin-nextjs": "^5.10.5",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^17.4.1",
     "eslint": "^9",
-    "eslint-config-next": "16.2.2",
+    "eslint-config-next": "16.4.6",
     "patch-package": "^8.0.1",
+    "pg": "8.20.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.22.4",
+    "typescript": "^5",
+    "wrangler": "4.151.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "@node-minify/core": {
+      "glob": "10.5.0"
+    },
+    "dompurify": "3.4.17"
   }
 }

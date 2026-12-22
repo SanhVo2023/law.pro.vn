@@ -3,7 +3,7 @@
  * Supports the feature set we configured in payload.config.ts:
  * heading, paragraph, list, listitem, quote, horizontalrule, link, text (formats), upload.
  */
-import Image from 'next/image'
+import SiteImage from '@/components/ui/SiteImage'
 import React from 'react'
 import {
   normalizeLexicalChildren,
@@ -185,7 +185,7 @@ function renderNode(node: LexicalNode, key: string | number): React.ReactNode {
       if (!v?.url) return null
       return (
         <figure key={key} className="my-10">
-          <Image
+          <SiteImage
             src={v.url}
             alt={v.alt || ''}
             width={v.width || 1600}

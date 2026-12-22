@@ -5,7 +5,9 @@ export const NewsletterSubscribers: CollectionConfig = {
   admin: { useAsTitle: 'email', defaultColumns: ['email', 'locale', 'subscribedDate'] },
   access: {
     read: ({ req }) => Boolean(req.user),
-    create: () => true,
+    // No public signup form exists, and the privacy policy says the site collects no
+    // personal data through forms: only signed-in staff may add subscribers (24/11/2026).
+    create: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
   },

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { SECTIONS } from '@/lib/sections'
-import { identityFor } from '@/lib/identity'
+import { CONTACT_LINKS, identityFor, officePhonesText } from '@/lib/identity'
 import { getFooter, type FooterColumn, type FooterLink, type FooterOffice } from '@/lib/queries'
 
 type Props = { locale: Locale }
@@ -30,15 +30,18 @@ function FooterLinkItem({ link, locale }: { link: FooterLink; locale: Locale }) 
   )
 }
 
+// One entry per line. Phone formats are printed exactly as entered: the brand
+// standard (24/11/2026) fixes "(+8428) …", so the July "(+84 28)" rewrite is gone.
 function phoneList(phones: string | string[] | null | undefined): string[] {
   if (!phones) return []
   return (Array.isArray(phones) ? phones : phones.split('\n'))
     .map((p) => p.trim())
-    // QA-LPRO-035/057: normalize the fused "(+8428)" (country+area code mashed
-    // together) to "(+84 28)" even when the value comes from the CMS global,
-    // which was seeded with the old format.
-    .map((p) => p.replace(/\(\+84(\d{2,3})\)/, '(+84 $1)'))
     .filter(Boolean)
+}
+
+// Non-breaking spaces inside the firm name, so a heading never splits it.
+function keepFirmName(text: string | null | undefined): string {
+  return (text ?? '').replace(/Jurion & Partners/gi, (m) => m.replace(/ /g, '\u00a0'))
 }
 
 // Small gold line-icons for the contact block (matches the site's inline-SVG
@@ -109,26 +112,21 @@ export default async function SiteFooter({ locale }: Props) {
           },
         ]
 
-  // Offices / address — CMS offices if present, else the canonical identity block.
+  // Offices / address — CMS offices if present, else the canonical identity
+  // block (head office + branch, each with its own Tel and Hotline line).
   const offices: FooterOffice[] =
     footer?.offices && footer.offices.length
       ? footer.offices
-      : [
-          {
-            label: locale === 'vi' ? 'Trụ sở chính' : 'Head Office',
-            name: id.companyName,
-            address: id.address,
-            email: id.email,
-            phones: id.phones.join('\n'),
-          },
-          {
-            label: locale === 'vi' ? 'Chi nhánh' : 'Branch',
-            name: id.branch.name,
-            address: id.branch.address,
-            email: '',
-            phones: id.branch.phones.join('\n'),
-          },
-        ]
+      : id.offices.map((o) => ({
+          label: o.label,
+          name: o.name,
+          address: o.address,
+          email: '',
+          phones: officePhonesText(o, locale),
+        }))
+  // Shared lines (brand standard §3): shown once, not per office. An office
+  // email equal to the shared email is not repeated.
+  const sharedEmail = id.email
 
   return (
     <footer className="mt-32 bg-[var(--color-parchment)] border-t border-[var(--color-rule)] text-[var(--color-charcoal)]">
@@ -136,6 +134,18 @@ export default async function SiteFooter({ locale }: Props) {
         {/* Brand + link columns */}
         <div className="pt-16 pb-16 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
+            {/* Firm logo, official file 06 (light ground), links to the firm's site. */}
+            <a href={id.parentBrandUrl} target="_blank" rel="noopener" className="inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/asset/jurion/jurion-logo-transparent.webp"
+                alt="Jurion & Partners"
+                width={720}
+                height={184}
+                loading="lazy"
+                className="block h-10 w-auto"
+              />
+            </a>
             <p className="font-[family-name:var(--font-cormorant)] text-3xl leading-none text-[var(--color-burgundy)]">
               {brandName}
             </p>
@@ -149,7 +159,8 @@ export default async function SiteFooter({ locale }: Props) {
 
           {columns.map((col, ci) => (
             <div key={ci}>
-              <h4 className="eyebrow text-[var(--color-burgundy)] mb-5">{col.heading}</h4>
+              {/* Keep the firm name on one line ("Hệ sinh thái / Jurion & Partners"). */}
+              <h4 className="eyebrow text-[var(--color-burgundy)] mb-5">{keepFirmName(col.heading)}</h4>
               <ul className="space-y-3 text-sm font-[family-name:var(--font-lora)]">
                 {(col.links ?? []).map((link, li) => (
                   <li key={li}>
@@ -181,7 +192,7 @@ export default async function SiteFooter({ locale }: Props) {
                       <span className="leading-relaxed">{office.address}</span>
                     </li>
                   ) : null}
-                  {office.email ? (
+                  {office.email && office.email !== sharedEmail ? (
                     <li className="flex items-center gap-2.5">
                       <MailIcon />
                       <a href={`mailto:${office.email}`} className="editorial-link hover:text-[var(--color-burgundy)]">
@@ -189,31 +200,55 @@ export default async function SiteFooter({ locale }: Props) {
                       </a>
                     </li>
                   ) : null}
-                  {phones.length ? (
-                    <li className="flex items-center gap-2.5">
+                  {/* Tel and Hotline stay on separate rows (brand standard §3). */}
+                  {phones.map((p) => (
+                    <li key={p} className="flex items-center gap-2.5">
                       <PhoneIcon />
-                      <span>
-                        {phones.map((p, i) => (
-                          <span key={p}>
-                            {i > 0 && <span aria-hidden className="mx-2 text-[var(--color-gold)]">·</span>}
-                            {p}
-                          </span>
-                        ))}
-                      </span>
+                      <span>{p}</span>
                     </li>
-                  ) : null}
+                  ))}
                 </ul>
               </div>
             )
           })}
         </div>
+        {/* Shared lines, once for both offices: the Tổng đài (the number for
+            every call invitation) and the firm email for the page language. */}
+        <div className="wrap pb-10 -mt-2">
+          <ul className="flex flex-wrap gap-x-10 gap-y-2.5 text-sm font-[family-name:var(--font-lora)] text-[var(--color-ink-muted)]">
+            <li className="flex items-center gap-2.5">
+              <PhoneIcon />
+              <span>
+                {id.labels.consult}:{' '}
+                <a href={`tel:${CONTACT_LINKS.consultTel}`} className="editorial-link hover:text-[var(--color-burgundy)]">
+                  {id.consultPhone}
+                </a>
+              </span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <MailIcon />
+              <a href={`mailto:${sharedEmail}`} className="editorial-link hover:text-[var(--color-burgundy)]">
+                {sharedEmail}
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
 
       {/* Copyright */}
       <div className="border-t border-[var(--color-rule)]">
-        <div className="wrap py-6">
+        <div className="wrap py-6 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
           <p className="text-xs uppercase tracking-[0.16em] text-[var(--color-ink-muted)] font-[family-name:var(--font-inter)]">
             {copyright}
+          </p>
+          {/* Contact and privacy pages (added 24–30/11/2026; not in the July site). */}
+          <p className="flex gap-6 text-xs uppercase tracking-[0.16em] font-[family-name:var(--font-inter)]">
+            <a href={`/${locale}${locale === 'vi' ? '/lien-he' : '/contact'}`} className="editorial-link text-[var(--color-ink-muted)] hover:text-[var(--color-burgundy)]">
+              {t('footer.contact')}
+            </a>
+            <a href={`/${locale}${locale === 'vi' ? '/chinh-sach-bao-mat' : '/privacy-policy'}`} className="editorial-link text-[var(--color-ink-muted)] hover:text-[var(--color-burgundy)]">
+              {t('footer.privacy')}
+            </a>
           </p>
         </div>
       </div>

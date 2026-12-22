@@ -8,7 +8,7 @@ export const FeaturedContent: GlobalConfig = {
       name: 'heroArticle',
       type: 'relationship',
       relationTo: 'articles',
-      admin: { description: 'Lead feature on the homepage hero' },
+      admin: { description: 'Homepage lead. Only published articles appear publicly; a private or withdrawn selection falls back to the latest published article.' },
     },
     {
       name: 'featuredArticles',

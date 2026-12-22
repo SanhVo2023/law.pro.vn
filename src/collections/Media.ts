@@ -1,20 +1,12 @@
 import type { CollectionConfig } from 'payload'
 import { r2UrlForFilename } from '../lib/r2-media-map'
 
-// Strip localhost/loopback protocol+host from URLs so next/image treats them
-// as same-origin (Next refuses to fetch private IPs through the optimizer).
-// Production R2 URLs (https://pub-...r2.dev/...) are left untouched.
-function relativizeLocalhost(value: unknown): unknown {
-  if (typeof value !== 'string') return value
-  return value.replace(/^https?:\/\/(localhost|127\.0\.0\.1|\[?::1\]?)(:\d+)?/i, '')
-}
-
-// If the file is in the image-assets manifest, return its R2 CDN URL.
-// Falls back to relativized local URL for unmanaged uploads (e.g. user
-// uploads via admin before R2 cloud storage is fully wired).
+// Historical display aliases use this site's R2-backed media endpoint.
+// New uploads retain their absolute Payload media URL. OpenNext routes relative
+// image sources through static assets, which cannot serve CMS API endpoints.
 function rewriteUrl(filename: unknown, fallbackUrl: unknown): unknown {
   const r2 = r2UrlForFilename(filename)
-  return r2 ?? relativizeLocalhost(fallbackUrl)
+  return r2 ?? fallbackUrl
 }
 
 function rewriteSizes(filename: unknown, sizes: unknown): unknown {
@@ -23,9 +15,9 @@ function rewriteSizes(filename: unknown, sizes: unknown): unknown {
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(sizes as Record<string, unknown>)) {
     if (v && typeof v === 'object' && 'url' in (v as object)) {
-      // For manifest-backed files we point every size at the original R2 URL;
+      // For manifest-backed files we point every size at the preserved display alias;
       // next/image optimises (resizes/format) on-demand via /_next/image.
-      const sizeUrl = r2 ?? relativizeLocalhost((v as { url: unknown }).url)
+      const sizeUrl = r2 ?? (v as { url: unknown }).url
       out[k] = { ...(v as object), url: sizeUrl }
     } else {
       out[k] = v
@@ -44,18 +36,15 @@ export const Media: CollectionConfig = {
       { name: 'hero', width: 1920, height: 1080, position: 'centre' },
       { name: 'og', width: 1200, height: 630, position: 'centre' },
     ],
-    adminThumbnail: 'thumbnail',
+    crop: false,
+    focalPoint: false,
     mimeTypes: ['image/*'],
   },
   fields: [
     { name: 'alt', type: 'text', required: true, localized: true },
     { name: 'caption', type: 'text', localized: true },
     { name: 'credit', type: 'text' },
-    // Declared here (rather than letting @payloadcms/storage-s3 inject it)
-    // so the schema is identical with or without R2 env vars set. When the
-    // s3Storage plugin is active it detects this field and reuses it; when
-    // inactive Payload still has a place to store the manifest prefix
-    // ('law.pro.vn') so the lpv.media.prefix column never gets dropped.
+    // Retain the source prefix field and existing object keys during migration.
     {
       name: 'prefix',
       type: 'text',

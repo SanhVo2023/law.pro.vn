@@ -10,6 +10,9 @@ export const routing = defineRouting({
     // implemented — removed from routing so misuse fails at build time.
     '/tac-gia': { vi: '/tac-gia', en: '/authors' },
     '/tac-gia/[slug]': { vi: '/tac-gia/[slug]', en: '/authors/[slug]' },
+    // Contact and privacy pages (added 11/2026; the July site had neither).
+    '/chinh-sach-bao-mat': { vi: '/chinh-sach-bao-mat', en: '/privacy-policy' },
+    '/lien-he': { vi: '/lien-he', en: '/contact' },
     '/thuc-tien-xet-xu': {
       vi: '/thuc-tien-xet-xu',
       en: '/court-practice-vietnam',

@@ -14,7 +14,7 @@ export default function ConsultCta({ locale }: Props) {
       eyebrow: 'Tư vấn pháp lý',
       heading: 'Bạn đang đối mặt với vấn đề pháp lý tương tự?',
       body:
-        'Đặt lịch trao đổi với luật sư tại Luật Sư Trực Tuyến — dịch vụ tư vấn của Apolo Lawyers — để được phân tích cụ thể vụ việc của bạn.',
+        'Đặt lịch trao đổi với luật sư tại Luật Sư Trực Tuyến — dịch vụ tư vấn của Jurion & Partners — để được phân tích cụ thể vụ việc của bạn.',
       cta: 'Đặt lịch tư vấn',
       url: 'https://luatsutructuyen.vn',
       footnote: 'Ngoài ra, bạn có thể tìm hiểu thêm về quan điểm pháp lý của LS. Võ Thiện Hiển tại',
@@ -25,7 +25,7 @@ export default function ConsultCta({ locale }: Props) {
       eyebrow: 'Legal consultation',
       heading: 'Facing a similar legal matter?',
       body:
-        'Schedule a consultation with a practising lawyer at Luật Sư Trực Tuyến — the consult service of Apolo Lawyers — for tailored analysis of your case.',
+        'Schedule a consultation with a practising lawyer at Luật Sư Trực Tuyến — the consult service of Jurion & Partners — for tailored analysis of your case.',
       cta: 'Book a consultation',
       url: 'https://luatsutructuyen.vn',
       footnote: 'You can also read more from Managing Lawyer Võ Thiện Hiển at',

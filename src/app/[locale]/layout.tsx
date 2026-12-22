@@ -52,6 +52,12 @@ export async function generateMetadata({
   }
 }
 
+// Google Tag Manager: the owner's container (brand standard section 10). Production only.
+const GTM_ID = 'GTM-MZHSCX5N'
+const GTM_INLINE = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
@@ -69,6 +75,14 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir="ltr" suppressHydrationWarning>
+      <head>
+        {process.env.APOLO_ENVIRONMENT === 'production' ? (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+            <script dangerouslySetInnerHTML={{ __html: GTM_INLINE }} />
+          </>
+        ) : null}
+      </head>
       <body className={`${FONT_VARIABLES} antialiased`}>
         <NextIntlClientProvider>
           {/* Skip-link — keyboard / screen reader users can bypass the header

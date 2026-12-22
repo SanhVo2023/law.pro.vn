@@ -11,7 +11,10 @@
  * are localized arrays, so each locale is POSTed independently.
  *
  * Sources mirrored here (keep in sync if these change):
- *   - offices  ← src/lib/identity.ts (canonical address.txt)
+ *   - offices  ← src/lib/identity.ts (docs/jurion-brand-standard.md, 24/11/2026):
+ *                head office + branch; `phones` holds labelled lines
+ *                ("Điện thoại: … | …", "Hotline: …"); `email` stays empty
+ *                because the footer shows the shared email once.
  *   - sections ← src/lib/sections.ts + i18n routing pathnames
  *   - strings  ← messages/{vi,en}.json (site/footer/nav)
  */
@@ -26,10 +29,10 @@ const PASS = env.match(/^SEED_ADMIN_PASSWORD=(.+)$/m)?.[1]?.trim()
 
 const DATA = {
   vi: {
-    brandName: 'The Apolo Review',
+    brandName: 'The Jurion Review',
     brandTagline: 'Phân tích pháp lý chuyên sâu',
     intro:
-      'Một sản phẩm thuộc hệ sinh thái Apolo Lawyers — không gian phân tích pháp lý chuyên sâu cho giới hành nghề.',
+      'The Jurion Review là chuyên trang phân tích pháp lý của Công ty Luật Jurion & Partners, trước đây là Apolo Lawyers. Chuyên trang cung cấp các bài phân tích chuyên sâu để người hành nghề luật tham khảo.',
     linkColumns: [
       {
         heading: 'Chuyên mục',
@@ -44,9 +47,9 @@ const DATA = {
       },
       { heading: 'Về chuyên trang', links: [{ label: 'Tác giả', href: '/tac-gia', external: false }] },
       {
-        heading: 'Hệ sinh thái Apolo',
+        heading: 'Hệ sinh thái Jurion & Partners',
         links: [
-          { label: 'apolo.com.vn', href: 'https://www.apolo.com.vn', external: true },
+          { label: 'jurion.com.vn', href: 'https://jurion.com.vn', external: true },
           { label: 'luatsutructuyen.vn', href: 'https://luatsutructuyen.vn', external: true },
           { label: 'vothienhien.com', href: 'https://vothienhien.com', external: true },
           { label: 'law.org.vn', href: 'https://law.org.vn', external: true },
@@ -56,27 +59,26 @@ const DATA = {
     offices: [
       {
         label: 'Trụ sở chính',
-        name: 'Công ty Luật Apolo Lawyers',
-        address: '108 Trần Đình Xu, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh',
-        email: 'contact@apolo.com.vn',
-        phones: '(028) 66.701.709\n0903.419.479',
+        name: 'Công ty Luật Jurion & Partners',
+        address: '108 Trần Đình Xu, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam',
+        email: '',
+        phones: 'Điện thoại: (028) 66 701 709 | 0908 043 086\nHotline: 0979 053 086',
       },
       {
         label: 'Chi nhánh',
-        name: 'Chi nhánh Đông Sài Gòn',
-        address:
-          'Tầng 9, Tòa nhà K&M, 33 Ung Văn Khiêm, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh',
+        name: 'Chi nhánh Công ty Luật Jurion & Partners',
+        address: 'Tầng 9, Tòa nhà K&M, số 33 Ung Văn Khiêm, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam',
         email: '',
-        phones: '(028) 35.059.349\n0903.419.479',
+        phones: 'Điện thoại: (028) 35 059 349 | 0908 097 068\nHotline: 0903 600 347',
       },
     ],
-    copyrightLine: '© 2026 CÔNG TY LUẬT APOLO LAWYERS',
+    copyrightLine: '© 2026 CÔNG TY LUẬT JURION & PARTNERS',
   },
   en: {
-    brandName: 'The Apolo Review',
+    brandName: 'The Jurion Review',
     brandTagline: 'Vietnam Legal Analysis Review',
     intro:
-      'Part of the Apolo Lawyers ecosystem — an editorial review of practitioner-grade legal analysis for the profession.',
+      'The Jurion Review is the legal analysis publication of Jurion & Partners, formerly known as Apolo Lawyers. It publishes in-depth analysis for reference by legal practitioners.',
     linkColumns: [
       {
         heading: 'Sections',
@@ -91,9 +93,9 @@ const DATA = {
       },
       { heading: 'About the review', links: [{ label: 'Authors', href: '/authors', external: false }] },
       {
-        heading: 'Apolo ecosystem',
+        heading: 'Jurion & Partners ecosystem',
         links: [
-          { label: 'apololawyers.com', href: 'https://www.apololawyers.com', external: true },
+          { label: 'jurionpartners.com', href: 'https://jurionpartners.com', external: true },
           { label: 'luatsutructuyen.vn', href: 'https://luatsutructuyen.vn', external: true },
           { label: 'vothienhien.com', href: 'https://vothienhien.com', external: true },
           { label: 'law.org.vn', href: 'https://law.org.vn', external: true },
@@ -103,21 +105,20 @@ const DATA = {
     offices: [
       {
         label: 'Head Office',
-        name: 'APOLO LAWYERS - Solicitors & Litigators',
-        address: '108 Tran Dinh Xu Street, Cau Ong Lanh Ward, Ho Chi Minh City, Vietnam',
-        email: 'contact@apolo.com.vn',
-        phones: '(+84 28) 66.701.709\n(+84) 903.419.479',
+        name: 'Jurion & Partners',
+        address: '108 Tran Dinh Xu, Cau Ong Lanh Ward, Ho Chi Minh City, Vietnam',
+        email: '',
+        phones: 'Tel: (+8428) 66 701 709 | (+84) 908 043 086\nHotline: (+84) 979 053 086',
       },
       {
-        label: 'Branch',
-        name: 'East Saigon Branch',
-        address:
-          '9th/F, Tower K&M Building, 33 Ung Van Khiem Street, Thanh My Tay Ward, Ho Chi Minh City, Vietnam',
+        label: 'Branch Office',
+        name: 'Jurion & Partners Branch',
+        address: '9th/F, Tower K&M Building, 33 Ung Van Khiem St., Thanh My Tay Ward, Ho Chi Minh City, Vietnam',
         email: '',
-        phones: '(+84 28) 35.059.349\n(+84) 903.419.479',
+        phones: 'Tel: (+8428) 35 059 349 | (+84) 908 097 068\nHotline: (+84) 903 600 347',
       },
     ],
-    copyrightLine: '© 2026 APOLO LAWYERS - Solicitors & Litigators',
+    copyrightLine: '© 2026 JURION & PARTNERS',
   },
 }
 

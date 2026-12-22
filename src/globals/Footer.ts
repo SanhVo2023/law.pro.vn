@@ -17,8 +17,8 @@ import type { GlobalConfig } from 'payload'
 // Governance: the head-office/branch address originates from the canonical
 // address.txt SSOT. By owner request (2026-06-01) it is editable here; keep it
 // matching address.txt unless the firm's registered address changes. Ecosystem
-// links follow the parent-brand split (Issue 13): vi → apolo.com.vn,
-// en → apololawyers.com; never cross-link the two parent brands.
+// links follow the parent-brand split (Issue 13): vi → jurion.com.vn,
+// en → jurionpartners.com; never cross-link the two parent brands.
 export const Footer: GlobalConfig = {
   slug: 'footer',
   access: { read: () => true },

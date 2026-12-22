@@ -1,0 +1,22 @@
+/* Preserve access to editing dates, locale and account controls on phones. */
+@media (max-width: 767px) {
+  .doc-controls__meta {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .app-header__wrapper,
+  .app-header__step-nav-wrapper,
+  .app-header__step-nav {
+    min-width: 0;
+  }
+
+  .app-header__step-nav {
+    flex: 1;
+  }
+}
+
+/* Payload's rich-text editor uses Georgia, which on Windows lacks many precomposed Vietnamese letters
+   and shows their diacritics split apart (26/11/2026). Times New Roman has the full Vietnamese set
+   on Windows and macOS. */
+html:root { --font-serif: "Times New Roman", Times, "Noto Serif", "Liberation Serif", serif; }

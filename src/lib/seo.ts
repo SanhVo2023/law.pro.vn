@@ -1,5 +1,5 @@
 /**
- * Shared SEO helpers — single source of truth for OG image extraction and
+ * Shared SEO helpers â€” single source of truth for OG image extraction and
  * canonical URL composition. Every page route that ships metadata should
  * read from here so we don't re-implement the same logic in 14 files.
  *
@@ -9,6 +9,7 @@
  * feed it to `openGraph.images`.
  */
 import { r2UrlForFilename } from './r2-media-map'
+import { articleImageUrl, isReplacedImage } from './article-images'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
@@ -24,7 +25,7 @@ export function mediaUrl(media: MediaLike): string | null {
   return media.url || null
 }
 
-/** OG image array for a Media doc — falls back to null when missing. */
+/** OG image array for a Media doc â€” falls back to null when missing. */
 export function ogImageForMedia(media: MediaLike) {
   const url = mediaUrl(media)
   if (!url) return undefined
@@ -84,7 +85,10 @@ export async function articleMetadata(
   const section = sectionByKey(sectionKey)
   const title = doc.title || ''
   const description = doc.excerpt || section?.description[locale] || ''
-  let images = ogImageForMedia(doc.featuredImage as MediaLike)
+  // A code-side replacement (lib/article-images) also replaces the share image.
+  let images = isReplacedImage(slug)
+    ? [{ url: absUrl(articleImageUrl({ slug })), width: 1536, height: 1024 }]
+    : ogImageForMedia(doc.featuredImage as MediaLike)
   if (!images && section) images = ogImageForSection(section.thumbFilename)
   return {
     title,
@@ -109,9 +113,9 @@ export async function hubMetadata(sectionKey: string, locale: Locale): Promise<M
   if (!section) return {}
   const tNav = await getTranslations({ locale, namespace: 'nav' })
   const tSite = await getTranslations({ locale, namespace: 'site' })
-  // navKey to translations key (camelCase) — matches the enum used in nav.
+  // navKey to translations key (camelCase) â€” matches the enum used in nav.
   const navKey = section.navKey as 'courtPractice'
-  // Title is bare — root layout.tsx's title.template appends `| The Apolo Review` once.
+  // Title is bare â€” root layout.tsx's title.template appends `| The Apolo Review` once.
   const title = tNav(navKey)
   // Prefer the trimmed meta variant when the long-form hero description
   // exceeds SERP display length (QA-LPRO-055).

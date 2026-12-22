@@ -21,24 +21,47 @@ type Props = {
  * StickyNavBar — the brand "weight" now lives in the homepage hero, freeing
  * vertical space and reading as contemporary rather than ceremonial.
  */
+// The English section labels are longer: the English header row is ~1290px of
+// fixed content (logo, menu, Authors, VI/EN) against ~1200px in Vietnamese.
+// At 1280-1359px it ran up to 49px past the screen (audit 23/12/2026), so the
+// English inline menu starts at 1360px (1366 laptops keep it) and the menu
+// button covers narrower screens. Vietnamese keeps the July xl (1280px).
+// Full class strings so Tailwind generates them.
+const BP = {
+  vi: { show: 'hidden xl:flex', hide: 'flex xl:hidden', panel: 'xl:hidden' },
+  en: { show: 'hidden min-[1360px]:flex', hide: 'flex min-[1360px]:hidden', panel: 'min-[1360px]:hidden' },
+} as const
+
 export default function SiteNav({ brand, items, authorsLabel, locale }: Props) {
   const [open, setOpen] = useState(false)
+  const bp = BP[locale] ?? BP.vi
 
   return (
     <header className="sticky top-0 z-50">
       <div aria-hidden className="h-[3px] bg-[var(--color-gold)]" />
       <div className="bg-[var(--color-paper)]/90 backdrop-blur-md border-b border-[var(--color-line)]">
         <div className="mx-auto w-full max-w-[1400px] px-6 lg:px-10 flex items-center justify-between gap-6 h-16">
-          {/* Wordmark — a logo, not a page heading (page bodies own the h1). */}
-          <Link href="/" onClick={() => setOpen(false)} className="flex-shrink-0">
-            <span className="font-[family-name:var(--font-cormorant)] text-lg md:text-xl font-semibold tracking-[0.01em] text-[var(--color-burgundy)]">
+          {/* Firm logo (official file 06) above the publication's wordmark, a
+              logo, not a page heading (page bodies own the h1). Stacked so the
+              block stays narrower than the July wordmark alone: the six-label
+              nav has only ~15px to spare at 1280px. */}
+          <Link href="/" onClick={() => setOpen(false)} className="flex-shrink-0 flex flex-col items-start gap-0.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/asset/jurion/jurion-logo-transparent.webp"
+              alt="Jurion & Partners"
+              width={720}
+              height={184}
+              className="block h-6 md:h-7 w-auto"
+            />
+            <span className="font-[family-name:var(--font-cormorant)] text-base md:text-lg leading-none font-semibold tracking-[0.01em] text-[var(--color-burgundy)]">
               {brand}
             </span>
           </Link>
 
           {/* Desktop section nav — shown at xl+, where six Vietnamese labels fit
               on one row; below that the hamburger panel takes over. */}
-          <nav className="hidden xl:flex items-center gap-x-4 2xl:gap-x-6">
+          <nav className={`${bp.show} items-center gap-x-4 2xl:gap-x-6`}>
             {items.map((i) => (
               <Link
                 key={i.hubVi}
@@ -52,7 +75,7 @@ export default function SiteNav({ brand, items, authorsLabel, locale }: Props) {
           </nav>
 
           {/* Desktop utilities */}
-          <div className="hidden xl:flex items-center gap-5 flex-shrink-0">
+          <div className={`${bp.show} items-center gap-5 flex-shrink-0`}>
             <Link
               href="/tac-gia"
               className="font-[family-name:var(--font-inter)] text-[11px] uppercase tracking-[0.1em] text-[var(--color-ink-muted)] hover:text-[var(--color-burgundy)] transition-colors"
@@ -64,7 +87,7 @@ export default function SiteNav({ brand, items, authorsLabel, locale }: Props) {
           </div>
 
           {/* Mobile / tablet controls */}
-          <div className="flex xl:hidden items-center gap-4">
+          <div className={`${bp.hide} items-center gap-4`}>
             <LocaleSwitcher currentLocale={locale} />
             <button
               type="button"
@@ -93,7 +116,7 @@ export default function SiteNav({ brand, items, authorsLabel, locale }: Props) {
 
         {/* Mobile / tablet panel */}
         {open ? (
-          <nav className="xl:hidden border-t border-[var(--color-line)] bg-[var(--color-paper)]">
+          <nav className={`${bp.panel} border-t border-[var(--color-line)] bg-[var(--color-paper)]`}>
             <div className="mx-auto w-full max-w-[1400px] px-6 lg:px-10 py-3 flex flex-col">
               {items.map((i) => (
                 <Link

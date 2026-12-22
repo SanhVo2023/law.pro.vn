@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import ArticleCard from './ArticleCard'
 import Reveal from '@/components/ui/Reveal'
+import { articleImageUrl } from '@/lib/article-images'
 
 type SectionPathname =
   | '/thuc-tien-xet-xu/[slug]'
@@ -27,9 +28,10 @@ type Props = {
   articles: Article[]
   pathname: SectionPathname
   categoryName: string
+  categorySlug?: string | null
 }
 
-export default async function RelatedRail({ locale, articles, pathname, categoryName }: Props) {
+export default async function RelatedRail({ locale, articles, pathname, categoryName, categorySlug }: Props) {
   if (!articles?.length) return null
   const tCommon = await getTranslations({ locale, namespace: 'common' })
 
@@ -50,7 +52,7 @@ export default async function RelatedRail({ locale, articles, pathname, category
               authorName={a.author?.name}
               publishedDate={a.publishedDate}
               readingTime={a.readingTime}
-              imageUrl={a.featuredImage?.url || null}
+              imageUrl={articleImageUrl(a, categorySlug)}
               locale={locale}
             />
           </Reveal>

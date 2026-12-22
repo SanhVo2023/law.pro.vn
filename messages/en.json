@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "The Apolo Review",
+    "name": "The Jurion Review",
     "tagline": "Vietnam Legal Analysis Review",
-    "affiliation": "By Apolo Lawyers",
+    "affiliation": "By Jurion & Partners",
     "description": "A long-form legal analysis review for practising lawyers, in-house counsel and legal researchers working with Vietnamese law."
   },
   "nav": {
@@ -10,10 +10,11 @@
     "courtPractice": "Court Practice",
     "litigationStrategy": "Litigation Strategy",
     "evidenceAssessment": "Evidence Assessment",
-    "litigationSkills": "Procedural Practice",
+    "litigationSkills": "Litigation Skills",
     "professionalPerspective": "Professional Perspective",
     "caseCommentary": "Case Commentary",
     "authors": "Authors",
+    "contact": "Contact",
     "search": "Search",
     "topics": "Topics"
   },
@@ -45,11 +46,13 @@
     "disclaimerBody": "The content on this website is provided for reference purposes only, does not constitute legal advice, and does not create an attorney-client relationship. Readers should carefully consider and take responsibility for any use of the information in their specific circumstances."
   },
   "footer": {
-    "brand": "The Apolo Review",
-    "brandDescription": "Part of the Apolo Lawyers ecosystem — an editorial review of practitioner-grade legal analysis for the profession.",
-    "ecosystemHeading": "Apolo ecosystem",
+    "brand": "The Jurion Review",
+    "brandDescription": "The Jurion Review is the legal analysis publication of Jurion & Partners, formerly known as Apolo Lawyers. It publishes in-depth analysis for reference by legal practitioners.",
+    "ecosystemHeading": "Jurion & Partners ecosystem",
     "sectionsHeading": "Sections",
     "aboutHeading": "About the review",
-    "copyright": "© 2026 APOLO LAWYERS - Solicitors & Litigators"
+    "copyright": "© 2026 JURION & PARTNERS",
+    "privacy": "Privacy Policy",
+    "contact": "Contact"
   }
 }

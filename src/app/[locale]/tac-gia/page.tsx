@@ -10,8 +10,8 @@ import JsonLd from '@/components/seo/JsonLd'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
-// ISR (QA-LPRO-010): cache for an hour instead of SSR-ing every request.
-export const revalidate = 3600
+// Read the CMS per request (the Worker has no database at build time).
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
   params,
@@ -26,8 +26,8 @@ export async function generateMetadata({
     // homepage meta description.
     description:
       locale === 'vi'
-        ? 'Tác giả và cộng tác viên của The Apolo Review — luật sư hành nghề và chuyên gia pháp lý viết về pháp luật Việt Nam.'
-        : 'Meet the authors and contributing editors of The Apolo Review — practising lawyers and legal experts writing on Vietnamese law.',
+        ? 'Tác giả và cộng tác viên của The Jurion Review — luật sư hành nghề và chuyên gia pháp lý viết về pháp luật Việt Nam.'
+        : 'Meet the authors and contributing editors of The Jurion Review — practising lawyers and legal experts writing on Vietnamese law.',
     alternates: {
       canonical: `${SITE_URL}/${locale}${path}`,
       languages: { vi: `${SITE_URL}/vi/tac-gia`, en: `${SITE_URL}/en/authors` },
@@ -67,8 +67,8 @@ export default async function AuthorsIndex({
           </h1>
           <p className="mt-7 max-w-3xl deck text-xl md:text-2xl">
             {locale === 'vi'
-              ? 'Tác giả và cộng tác viên đóng góp phân tích chuyên sâu cho The Apolo Review — luật sư hành nghề, chuyên gia pháp lý và giảng viên luật.'
-              : 'Authors and contributing editors at The Apolo Review — practising lawyers, legal experts, and academic contributors.'}
+              ? 'Tác giả và cộng tác viên đóng góp phân tích chuyên sâu cho The Jurion Review — luật sư hành nghề, chuyên gia pháp lý và giảng viên luật.'
+              : 'Authors and contributing editors at The Jurion Review — practising lawyers, legal experts, and academic contributors.'}
           </p>
           <div className="mt-10 relative w-full aspect-[21/9] max-h-[320px] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
             <Image
@@ -105,8 +105,4 @@ export default async function AuthorsIndex({
       </section>
     </>
   )
-}
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }))
 }

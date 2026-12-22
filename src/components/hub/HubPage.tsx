@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import SiteImage from '@/components/ui/SiteImage'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -7,6 +8,7 @@ import { listArticlesByCategorySlug } from '@/lib/queries'
 import ArticleCard from '@/components/article/ArticleCard'
 import Reveal from '@/components/ui/Reveal'
 import { formatDate, readingTimeLabel } from '@/lib/format'
+import { articleImageUrl } from '@/lib/article-images'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
@@ -54,7 +56,6 @@ export default async function HubPage({
   description,
 }: Props) {
   const tNav = await getTranslations({ locale, namespace: 'nav' })
-  const tCommon = await getTranslations({ locale, namespace: 'common' })
 
   const sectionTitle = tNav(navKey)
   const path = locale === 'vi' ? hubVi : hubEn
@@ -63,10 +64,7 @@ export default async function HubPage({
   const [leadArticle, ...restArticles] = articles
 
   const leadAuthor = leadArticle && typeof leadArticle.author === 'object' ? leadArticle.author : null
-  const leadImg =
-    leadArticle && typeof leadArticle.featuredImage === 'object'
-      ? (leadArticle.featuredImage as { url?: string } | null)
-      : null
+  const leadImg = leadArticle ? { url: articleImageUrl(leadArticle, categorySlug) } : null
 
   return (
     <>
@@ -106,10 +104,13 @@ export default async function HubPage({
             {sectionTitle}
           </h1>
           <p className="mt-6 max-w-3xl deck text-xl md:text-2xl">{description[locale]}</p>
-          <p className="mt-7 eyebrow text-[var(--color-ink-muted)]">
-            <span className="text-[var(--color-burgundy)]">{articles.length}</span>{' '}
-            {locale === 'vi' ? 'phân tích' : articles.length === 1 ? 'analysis' : 'analyses'}
-          </p>
+          {/* Count of published pieces; hidden while the section has none. */}
+          {articles.length > 0 ? (
+            <p className="mt-7 eyebrow text-[var(--color-ink-muted)]">
+              <span className="text-[var(--color-burgundy)]">{articles.length}</span>{' '}
+              {locale === 'vi' ? 'phân tích' : articles.length === 1 ? 'analysis' : 'analyses'}
+            </p>
+          ) : null}
         </div>
         <div className="wrap pb-12 lg:pb-14">
           <div className="relative w-full aspect-[21/9] max-h-[380px] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
@@ -128,7 +129,22 @@ export default async function HubPage({
 
       <section className="wrap py-14 lg:py-16">
         {articles.length === 0 ? (
-          <p className="eyebrow text-[var(--color-ink-muted)]">{tCommon('notFound')}</p>
+          /* No published piece yet (e.g. every commentary is still a CMS
+             draft): the same parchment note the author pages use, pointing to
+             the latest analysis instead of a bare "not found". */
+          <div className="max-w-2xl border-l-4 border-[var(--color-gold)] bg-[var(--color-parchment)] px-6 py-6">
+            <p className="font-[family-name:var(--font-cormorant)] italic text-lg leading-relaxed text-[var(--color-ink-muted)]">
+              {locale === 'vi'
+                ? 'Các bài trong chuyên mục này đang được Ban biên tập rà soát và sẽ được đăng tại đây sau khi hoàn tất. Trong lúc chờ, mời bạn đọc các phân tích mới nhất trên The Jurion Review.'
+                : 'The pieces in this section are being reviewed by the editorial team and will appear here once they are complete. In the meantime, the latest analysis on The Jurion Review is on the front page.'}
+            </p>
+            <Link
+              href="/"
+              className="mt-5 inline-flex items-center gap-2 font-[family-name:var(--font-inter)] text-[11px] uppercase tracking-[0.22em] text-[var(--color-burgundy)] hover:text-[var(--color-burgundy-dark)] transition-colors"
+            >
+              {locale === 'vi' ? 'Đọc phân tích mới nhất' : 'Read the latest analysis'} <span aria-hidden>→</span>
+            </Link>
+          </div>
         ) : (
           <div className="space-y-14">
             {/* Lead — horizontal feature: contained image beside the headline,
@@ -141,7 +157,7 @@ export default async function HubPage({
                 >
                   <div className="relative w-full aspect-[3/2] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)] order-1">
                     {leadImg?.url ? (
-                      <Image
+                      <SiteImage
                         src={leadImg.url}
                         alt={leadArticle.title}
                         fill
@@ -165,10 +181,12 @@ export default async function HubPage({
                       </p>
                     ) : null}
                     <p className="mt-5 font-[family-name:var(--font-inter)] text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted)] flex items-center gap-x-3 gap-y-1 flex-wrap">
-                      {leadAuthor?.name ? <span className="whitespace-nowrap">{leadAuthor.name}</span> : null}
+                      {/* Author on its own line until xl, where the full row fits;
+                          the date never opens a line with a '·'. */}
+                      {leadAuthor?.name ? <span className="basis-full xl:basis-auto">{leadAuthor.name}</span> : null}
                       {formatDate(leadArticle.publishedDate, locale) ? (
                         <span className="whitespace-nowrap">
-                          {leadAuthor?.name ? <span aria-hidden className="opacity-50 mr-3">·</span> : null}
+                          {leadAuthor?.name ? <span aria-hidden className="hidden xl:inline opacity-50 mr-3">·</span> : null}
                           {formatDate(leadArticle.publishedDate, locale)}
                         </span>
                       ) : null}
@@ -191,7 +209,6 @@ export default async function HubPage({
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
                 {restArticles.map((a, i) => {
                   const author = typeof a.author === 'object' ? a.author : null
-                  const img = typeof a.featuredImage === 'object' ? a.featuredImage : null
                   return (
                     <Reveal key={a.id} delay={(i % 3) * 0.05} className="h-full">
                       <ArticleCard
@@ -203,7 +220,7 @@ export default async function HubPage({
                         authorName={author?.name}
                         publishedDate={a.publishedDate}
                         readingTime={a.readingTime}
-                        imageUrl={(img as { url?: string } | null)?.url || null}
+                        imageUrl={articleImageUrl(a, categorySlug)}
                         locale={locale}
                       />
                     </Reveal>

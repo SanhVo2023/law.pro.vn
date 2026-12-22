@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "The Apolo Review",
+    "name": "The Jurion Review",
     "tagline": "Phân tích pháp lý chuyên sâu",
-    "affiliation": "Thuộc Công ty Luật Apolo Lawyers",
+    "affiliation": "Thuộc Công ty Luật Jurion & Partners",
     "description": "Chuyên trang phân tích pháp lý chuyên sâu cho luật sư, chuyên viên pháp chế và nhà nghiên cứu luật tại Việt Nam."
   },
   "nav": {
@@ -14,6 +14,7 @@
     "professionalPerspective": "Góc nhìn nghề luật",
     "caseCommentary": "Bình luận bản án",
     "authors": "Tác giả",
+    "contact": "Liên hệ",
     "search": "Tìm kiếm",
     "topics": "Chủ đề"
   },
@@ -45,11 +46,13 @@
     "disclaimerBody": "Nội dung trên website chỉ có giá trị tham khảo, không thay thế cho ý kiến tư vấn pháp lý và không làm phát sinh quan hệ giữa luật sư và khách hàng. Việc sử dụng thông tin trên website cần được người đọc cân nhắc và tự chịu trách nhiệm trong từng trường hợp cụ thể."
   },
   "footer": {
-    "brand": "The Apolo Review",
-    "brandDescription": "Một sản phẩm thuộc hệ sinh thái Apolo Lawyers — không gian phân tích pháp lý chuyên sâu cho giới hành nghề.",
-    "ecosystemHeading": "Hệ sinh thái Apolo",
+    "brand": "The Jurion Review",
+    "brandDescription": "The Jurion Review là chuyên trang phân tích pháp lý của Công ty Luật Jurion & Partners, trước đây là Apolo Lawyers. Chuyên trang cung cấp các bài phân tích chuyên sâu để người hành nghề luật tham khảo.",
+    "ecosystemHeading": "Hệ sinh thái Jurion & Partners",
     "sectionsHeading": "Chuyên mục",
     "aboutHeading": "Về chuyên trang",
-    "copyright": "© 2026 CÔNG TY LUẬT APOLO LAWYERS"
+    "copyright": "© 2026 CÔNG TY LUẬT JURION & PARTNERS",
+    "privacy": "Chính sách bảo mật",
+    "contact": "Liên hệ"
   }
 }

@@ -1,12 +1,21 @@
 import type { CollectionConfig } from 'payload'
+import { publicationStaff, publishedOrStaff } from '@/lib/publication-access'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'author', 'publishedDate', 'readingTime'],
+    defaultColumns: ['title', '_status', 'category', 'author', 'publishedDate'],
+    description: 'Start with a title, slug, category and publication date. Save Draft keeps changes private. Publish approves both available languages; Unpublish withdraws both. Review translations, sources and images before publishing.',
   },
-  access: { read: () => true },
+  access: {
+    read: publishedOrStaff,
+    create: publicationStaff,
+    update: publicationStaff,
+    delete: publicationStaff,
+    readVersions: publicationStaff,
+  },
+  versions: { drafts: { validate: true }, maxPerDoc: 50 },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
     {

@@ -4,12 +4,9 @@
  * src/lib/r2-media-map.generated.ts with ONLY the {filename → R2 URL}
  * data needed by the Media collection's afterRead hook.
  *
- * The full manifest is ~1.3 MB because every entry carries a base64
- * `test_preview` thumbnail used by tools/image-generator-ui. Importing
- * that JSON directly into the Next server bundle inflates the Netlify
- * Lambda by the same 1.3 MB and parses ~3 MB of strings on every cold
- * start — enough to push the function over its memory budget on small
- * plans and produce 500s.
+ * The historical manifest includes large base64 preview thumbnails.
+ * Keep those recovery records out of the Worker bundle; only existing
+ * filenames, URL aliases, and R2 object URLs are needed at runtime.
  *
  * The generated file is ~3 KB (just the URL strings) and gets stitched
  * cleanly into the bundle. It's regenerated automatically by the

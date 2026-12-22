@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import SiteImage from '@/components/ui/SiteImage'
 import { Link } from '@/i18n/navigation'
 
 type Props = {
@@ -23,7 +23,7 @@ export default function AuthorBadge({
         className="group flex items-start gap-5 border-t border-[var(--color-line)] pt-6"
       >
         {photoUrl ? (
-          <Image
+          <SiteImage
             src={photoUrl}
             alt=""
             width={84}
@@ -57,7 +57,7 @@ export default function AuthorBadge({
       className="inline-flex items-center gap-3 group"
     >
       {photoUrl ? (
-        <Image
+        <SiteImage
           src={photoUrl}
           alt=""
           width={48}

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import SiteImage from '@/components/ui/SiteImage'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { formatDate, readingTimeLabel } from '@/lib/format'
@@ -64,7 +64,7 @@ export default function ArticleHero({
           {authorName ? (
             <div className="flex items-center gap-3">
               {authorPhotoUrl ? (
-                <Image
+                <SiteImage
                   src={authorPhotoUrl}
                   alt=""
                   width={44}
@@ -103,7 +103,7 @@ export default function ArticleHero({
       {heroImageUrl ? (
         <div className="wrap pb-12 lg:pb-14">
           <div className="relative w-full aspect-[16/9] max-h-[520px] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
-            <Image
+            <SiteImage
               src={heroImageUrl}
               alt={heroAlt || title}
               fill

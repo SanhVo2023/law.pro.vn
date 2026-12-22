@@ -9,8 +9,11 @@
  * Usage: node scripts/implement-assets.js
  */
 
-const fs = require("fs");
-const path = require("path");
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const ASSETS = [
   {

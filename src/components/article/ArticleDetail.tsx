@@ -11,6 +11,7 @@ import ConsultCta from './ConsultCta'
 import { listRelatedArticles } from '@/lib/queries'
 import JsonLd from '@/components/seo/JsonLd'
 import { organizationSchema } from '@/lib/identity'
+import { articleImageUrl, isReplacedImage } from '@/lib/article-images'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
@@ -78,13 +79,13 @@ export default async function ArticleDetail({ doc, locale, hubPathname, articleP
   const photoUrl =
     isObj<{ url?: string }>(author?.photo) ? author.photo.url : null
 
-  const heroUrl =
-    isObj<{ url?: string }>(doc.featuredImage) ? doc.featuredImage.url : null
+  // Replacement, CMS image or section fallback (see lib/article-images).
+  const heroUrl = articleImageUrl(doc, category?.slug)
   // QA-LPRO-083/089/090: media alt text is stored in Vietnamese only — on the
   // EN locale prefer the (localized) article title so screen readers don't get
-  // untranslated alt text.
+  // untranslated alt text. A replaced image never uses the CMS alt.
   const mediaAlt =
-    isObj<{ alt?: string }>(doc.featuredImage) ? doc.featuredImage.alt : null
+    isObj<{ alt?: string }>(doc.featuredImage) && !isReplacedImage(doc.slug) ? doc.featuredImage.alt : null
   const heroAlt = locale === 'en' ? doc.title || mediaAlt : mediaAlt || doc.title
 
   const takeaways = (doc.keyTakeaways ?? []).map((t) => t?.point || '').filter(Boolean)
@@ -212,6 +213,7 @@ export default async function ArticleDetail({ doc, locale, hubPathname, articleP
           articles={related as never}
           pathname={articlePathname}
           categoryName={category?.name || ''}
+          categorySlug={category?.slug}
         />
       </article>
     </>

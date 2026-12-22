@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import SiteImage from '@/components/ui/SiteImage'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { formatDate, readingTimeLabel } from '@/lib/format'
@@ -49,7 +49,7 @@ export default function ArticleCard({
     >
       {imageUrl ? (
         <div className="relative w-full overflow-hidden aspect-[3/2] bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
-          <Image
+          <SiteImage
             src={imageUrl}
             alt={title}
             fill
@@ -102,18 +102,15 @@ export default function ArticleCard({
         ) : null}
         {/* QA-LPRO-036/081: each token is a whitespace-nowrap unit with its
             separator attached, so the row only wraps between whole items and
-            a '·' never dangles at the end of a line. */}
+            a '·' never dangles at the end of a line. The Jurion team byline is
+            too long to share a card row, so the author has its own line and
+            the date row never starts with a '·' (audit 23/12/2026). */}
         <p className="mt-4 font-[family-name:var(--font-inter)] text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted)] flex items-center gap-x-3 gap-y-1 flex-wrap">
-          {authorName ? <span className="whitespace-nowrap">{authorName}</span> : null}
-          {formattedDate ? (
-            <span className="whitespace-nowrap">
-              {authorName ? <span aria-hidden className="opacity-50 mr-3">·</span> : null}
-              {formattedDate}
-            </span>
-          ) : null}
+          {authorName ? <span className="basis-full">{authorName}</span> : null}
+          {formattedDate ? <span className="whitespace-nowrap">{formattedDate}</span> : null}
           {readLabel ? (
             <span className="whitespace-nowrap">
-              {authorName || formattedDate ? <span aria-hidden className="opacity-50 mr-3">·</span> : null}
+              {formattedDate ? <span aria-hidden className="opacity-50 mr-3">·</span> : null}
               {readLabel}
             </span>
           ) : null}

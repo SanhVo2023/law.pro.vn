@@ -44,7 +44,7 @@ vercel-env.txt
 next-env.d.ts
 
 # payload
-/src/payload-types.ts
+# Commit generated Payload types alongside reviewed schema changes.
 
 # payload local upload directory — media is served from R2 in production
 /media/
@@ -57,3 +57,12 @@ next-env.d.ts
 
 # Office lock files (Excel ~$Foo.xlsx, Word ~$Foo.docx)
 ~$*
+
+# Cloudflare generated files and private migration data
+.open-next/
+.wrangler/
+cloudflare-env.d.ts
+.dev.vars*
+.env*
+!.env.example
+.migration-private/

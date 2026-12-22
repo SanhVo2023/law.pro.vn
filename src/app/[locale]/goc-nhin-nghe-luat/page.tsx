@@ -8,9 +8,8 @@ import { hubMetadata } from '@/lib/seo'
 
 const SECTION_KEY = 'professional-perspective'
 
-// ISR (QA-LPRO-010): cache the section listing for an hour instead of SSR-ing
-// (and querying the shared pooler) on every request.
-export const revalidate = 3600
+// Read current publication status; withdrawal must not depend on cache delivery.
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -40,8 +39,4 @@ export default async function ProfessionalPerspectiveHub({
       description={section.description}
     />
   )
-}
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }))
 }

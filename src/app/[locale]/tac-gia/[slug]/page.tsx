@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import SiteImage from '@/components/ui/SiteImage'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -11,17 +11,15 @@ import Reveal from '@/components/ui/Reveal'
 import JsonLd from '@/components/seo/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { lexicalPlainText } from '@/lib/lexical-normalize'
+import { articleImageUrl } from '@/lib/article-images'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
 type Params = { locale: string; slug: string }
 
-// ISR (QA-LPRO-010): render author profiles on demand, cache for an hour.
-export const revalidate = 3600
+// Read current publication status per request (drafts stay hidden).
+export const dynamic = 'force-dynamic'
 export const dynamicParams = true
-export function generateStaticParams() {
-  return []
-}
 
 const SECTION_PATHNAMES: Record<string, '/thuc-tien-xet-xu/[slug]' | '/chien-luoc-ho-so/[slug]' | '/danh-gia-chung-cu/[slug]' | '/ky-nang-tranh-tung/[slug]' | '/goc-nhin-nghe-luat/[slug]' | '/binh-luan-ban-an/[slug]'> = {
   'thuc-tien-xet-xu':   '/thuc-tien-xet-xu/[slug]',
@@ -118,7 +116,7 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
         <div className="wrap pt-16 lg:pt-24 pb-14 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-3">
             {photo?.url ? (
-              <Image
+              <SiteImage
                 src={photo.url}
                 alt=""
                 width={320}
@@ -184,8 +182,8 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
           <div className="max-w-2xl border-l-4 border-[var(--color-gold)] bg-[var(--color-parchment)] px-6 py-6">
             <p className="font-[family-name:var(--font-cormorant)] italic text-lg leading-relaxed text-[var(--color-ink-muted)]">
               {locale === 'vi'
-                ? 'Bài phân tích trên chuyên trang được đăng dưới byline “Apolo Editorial Team” và được rà soát biên tập trước khi đăng. Phần này sẽ cập nhật khi có bài viết do tác giả trực tiếp chấp bút.'
-                : 'Analysis on this review is published under the “Apolo Editorial Team” byline and is reviewed by our editorial team before it is posted. This section will fill in as the author personally bylines pieces.'}
+                ? 'Bài phân tích trên chuyên trang được đăng dưới byline “Ban biên tập Jurion & Partners” và được rà soát biên tập trước khi đăng. Phần này sẽ cập nhật khi có bài viết do tác giả trực tiếp chấp bút.'
+                : 'Analysis on this review is published under the “Jurion & Partners Editorial Team” byline and is reviewed by our editorial team before it is posted. This section will fill in as the author personally bylines pieces.'}
             </p>
             <Link
               href={{ pathname: '/tac-gia/[slug]', params: { slug: 'editorial-team' } }}
@@ -198,7 +196,6 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
             {articles.map((a, i) => {
               const cat = typeof a.category === 'object' ? a.category : null
-              const img = typeof a.featuredImage === 'object' ? a.featuredImage : null
               const pathname = cat?.slug ? SECTION_PATHNAMES[cat.slug] : SECTION_PATHNAMES['thuc-tien-xet-xu']
               return (
                 <Reveal key={a.id} delay={(i % 3) * 0.05} className="h-full">
@@ -210,7 +207,7 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
                     excerpt={a.excerpt}
                     publishedDate={a.publishedDate}
                     readingTime={a.readingTime}
-                    imageUrl={img?.url || null}
+                    imageUrl={articleImageUrl(a, cat?.slug)}
                     locale={locale as Locale}
                   />
                 </Reveal>

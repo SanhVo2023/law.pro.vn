@@ -12,14 +12,16 @@ import {
 } from '@/lib/queries'
 import JsonLd from '@/components/seo/JsonLd'
 import Reveal from '@/components/ui/Reveal'
+import SiteImage from '@/components/ui/SiteImage'
 import { organizationSchema } from '@/lib/identity'
 import { formatDate, readingTimeLabel } from '@/lib/format'
+import { articleImageUrl } from '@/lib/article-images'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
-// ISR (QA-LPRO-010): cache the homepage for an hour instead of SSR-ing
-// (8 DB queries against the shared pooler) on every request.
-export const revalidate = 3600
+// Read current publication status per request (drafts and withdrawals must not
+// depend on cache delivery; the Worker has no database at build time).
+export const dynamic = 'force-dynamic'
 
 const SECTION_PATHNAMES = {
   'court-practice':           '/thuc-tien-xet-xu/[slug]',
@@ -47,10 +49,6 @@ const SECTION_KEY_TO_SLUG = {
   'professional-perspective': 'goc-nhin-nghe-luat',
   'case-commentary': 'binh-luan-ban-an',
 } as const
-
-function mediaUrl(m: unknown): string | null {
-  return m && typeof m === 'object' && 'url' in m ? ((m as { url?: string }).url ?? null) : null
-}
 
 export default async function Home({
   params,
@@ -87,7 +85,7 @@ export default async function Home({
     featuredArticle && typeof featuredArticle.category === 'object'
       ? (featuredArticle.category as { slug?: string; name?: string })
       : null
-  const featuredImg = mediaUrl(featuredArticle?.featuredImage)
+  const featuredImg = featuredArticle ? articleImageUrl(featuredArticle, featuredCategory?.slug) : null
   const featuredAuthor =
     featuredArticle && typeof featuredArticle.author === 'object'
       ? (featuredArticle.author as { name?: string } | null)
@@ -156,7 +154,7 @@ export default async function Home({
       {/* 2 — Featured spotlight + Latest rail (with thumbnails). */}
       {featuredArticle ? (
         <section className="border-t border-[var(--color-line)]">
-          <div className="wrap py-16 lg:py-20 grid lg:grid-cols-12 gap-x-12 gap-y-14">
+          <div className="wrap py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-14">
             {/* Feature — dominant, contained 3:2 image */}
             <div className="lg:col-span-7">
               <div className="flex items-center gap-4 mb-7">
@@ -170,7 +168,7 @@ export default async function Home({
                 >
                   <div className="relative w-full aspect-[3/2] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
                     {featuredImg ? (
-                      <Image
+                      <SiteImage
                         src={featuredImg}
                         alt={featuredArticle.title}
                         fill
@@ -195,10 +193,12 @@ export default async function Home({
                   {/* QA-LPRO-038/075: flex-wrap + nowrap tokens so items never
                       break mid-date/mid-name at narrow widths. */}
                   <p className="mt-5 font-[family-name:var(--font-inter)] text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted)] flex items-center gap-x-3 gap-y-1 flex-wrap">
-                    {featuredAuthor?.name ? <span className="whitespace-nowrap">{featuredAuthor.name}</span> : null}
+                    {/* Author on its own line below lg (the Jurion byline is long);
+                        the date never opens a line with a '·'. */}
+                    {featuredAuthor?.name ? <span className="basis-full lg:basis-auto">{featuredAuthor.name}</span> : null}
                     {formatDate(featuredArticle.publishedDate, locale as Locale) ? (
                       <span className="whitespace-nowrap">
-                        {featuredAuthor?.name ? <span aria-hidden className="opacity-50 mr-3">·</span> : null}
+                        {featuredAuthor?.name ? <span aria-hidden className="hidden lg:inline opacity-50 mr-3">·</span> : null}
                         {formatDate(featuredArticle.publishedDate, locale as Locale)}
                       </span>
                     ) : null}
@@ -229,13 +229,13 @@ export default async function Home({
                     const cat = typeof a.category === 'object' ? (a.category as { slug?: string; name?: string }) : null
                     const author = typeof a.author === 'object' ? (a.author as { name?: string } | null) : null
                     const path = cat?.slug ? slugToPath[cat.slug] || SECTION_PATHNAMES['court-practice'] : SECTION_PATHNAMES['court-practice']
-                    const thumb = mediaUrl(a.featuredImage)
+                    const thumb = articleImageUrl(a, cat?.slug)
                     return (
                       <li key={a.id} className="py-5 first:pt-0">
                         <Link href={{ pathname: path, params: { slug: a.slug } }} className="group flex gap-4">
                           <div className="relative w-20 h-20 shrink-0 overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
                             {thumb ? (
-                              <Image
+                              <SiteImage
                                 src={thumb}
                                 alt=""
                                 fill
@@ -251,9 +251,11 @@ export default async function Home({
                             <h3 className="font-[family-name:var(--font-cormorant)] text-lg md:text-xl leading-tight text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors line-clamp-2">
                               {a.title}
                             </h3>
-                            <p className="mt-2 font-[family-name:var(--font-inter)] text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)] flex items-center gap-2.5">
-                              {author?.name ? <span className="truncate">{author.name}</span> : null}
-                              {author?.name && a.readingTime ? <span aria-hidden className="opacity-50">·</span> : null}
+                            <p className="mt-2 font-[family-name:var(--font-inter)] text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)] flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                              {/* The Jurion team byline is longer than July's: it takes
+                                  its own line instead of truncating or widening the
+                                  single mobile column (overflow at 390, audit 23/12). */}
+                              {author?.name ? <span className="basis-full min-w-0">{author.name}</span> : null}
                               {a.readingTime ? (
                                 <span className="shrink-0 whitespace-nowrap">{readingTimeLabel(a.readingTime, locale as Locale)}</span>
                               ) : null}
@@ -340,8 +342,4 @@ export default async function Home({
       </section>
     </>
   )
-}
-
-export async function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }))
 }

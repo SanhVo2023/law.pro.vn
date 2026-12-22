@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Where } from 'payload'
 
 export const Comments: CollectionConfig = {
   slug: 'comments',
@@ -9,18 +9,28 @@ export const Comments: CollectionConfig = {
   access: {
     read: ({ req }) => {
       if (req.user) return true
-      return { approved: { equals: true } }
+      const where: Where = { and: [{ approved: { equals: true } }, { 'article._status': { equals: 'published' } }] }
+      return where
     },
-    create: () => true,
+    // No public comment form exists, and the privacy policy says the site collects no
+    // personal data through forms: only signed-in staff may add comments (24/11/2026).
+    create: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
   },
   fields: [
     { name: 'article', type: 'relationship', relationTo: 'articles', required: true },
     { name: 'authorName', type: 'text', required: true },
-    { name: 'authorEmail', type: 'email' },
+    { name: 'authorEmail', type: 'email', access: { read: ({ req }) => Boolean(req.user) } },
     { name: 'content', type: 'textarea', required: true },
-    { name: 'approved', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
+    {
+      name: 'approved', type: 'checkbox', defaultValue: false,
+      access: {
+        create: ({ req }) => Boolean(req.user),
+        update: ({ req }) => Boolean(req.user),
+      },
+      admin: { position: 'sidebar' },
+    },
     {
       name: 'publishedDate',
       type: 'date',
