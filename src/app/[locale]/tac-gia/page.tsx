@@ -7,6 +7,7 @@ import { routing, type Locale } from '@/i18n/routing'
 import { listAuthors } from '@/lib/queries'
 import AuthorBadge from '@/components/article/AuthorBadge'
 import JsonLd from '@/components/seo/JsonLd'
+import { EDITORIAL_TEAM } from '@/lib/identity'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
@@ -69,6 +70,13 @@ export default async function AuthorsIndex({
             {locale === 'vi'
               ? 'Tác giả của The Jurion Review gồm các luật sư và nhân sự chuyên môn pháp lý của Công ty Luật Jurion & Partners, cùng các cộng tác viên chuyên môn khi phù hợp.'
               : 'The authors of The Jurion Review are lawyers and legal professionals of Jurion & Partners, together with specialist contributors where appropriate.'}
+          </p>
+          {/* Editorial team email, per the 22/11/2026 brief (R55). */}
+          <p className="mt-4 font-[family-name:var(--font-inter)] text-sm text-[var(--color-ink-muted)]">
+            {locale === 'vi' ? 'Email Ban biên tập' : 'Editorial team email'}:{' '}
+            <a href={`mailto:${EDITORIAL_TEAM.email}`} className="editorial-link hover:text-[var(--color-burgundy)]">
+              {EDITORIAL_TEAM.email}
+            </a>
           </p>
           <div className="mt-10 relative w-full aspect-[21/9] max-h-[320px] overflow-hidden bg-[var(--color-rule)] ring-1 ring-[var(--color-line)]">
             <Image

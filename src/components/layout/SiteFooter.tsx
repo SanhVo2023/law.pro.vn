@@ -63,6 +63,13 @@ function MailIcon() {
     </svg>
   )
 }
+function ChatIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={ICON}>
+      <path d="M21 12c0 4.4-4 8-9 8a9.8 9.8 0 0 1-3-.5L4 21l1.3-3.6A7.6 7.6 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z" />
+    </svg>
+  )
+}
 function PhoneIcon() {
   return (
     <svg aria-hidden viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={ICON}>
@@ -230,6 +237,22 @@ export default async function SiteFooter({ locale }: Props) {
               <a href={`mailto:${sharedEmail}`} className="editorial-link hover:text-[var(--color-burgundy)]">
                 {sharedEmail}
               </a>
+            </li>
+            {/* Zalo OA and WhatsApp: shared lines of the 24/11/2026 standard. */}
+            <li className="flex items-center gap-2.5">
+              <ChatIcon />
+              <a href={CONTACT_LINKS.zalo} target="_blank" rel="noopener noreferrer" className="editorial-link hover:text-[var(--color-burgundy)]">
+                {id.labels.zalo}
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <ChatIcon />
+              <span>
+                {id.labels.whatsapp}:{' '}
+                <a href={CONTACT_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="editorial-link hover:text-[var(--color-burgundy)]">
+                  {id.whatsappPhone}
+                </a>
+              </span>
             </li>
           </ul>
         </div>

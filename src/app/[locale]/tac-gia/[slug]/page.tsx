@@ -12,6 +12,7 @@ import JsonLd from '@/components/seo/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { lexicalPlainText } from '@/lib/lexical-normalize'
 import { articleImageUrl } from '@/lib/article-images'
+import { EDITORIAL_TEAM } from '@/lib/identity'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://law.pro.vn'
 
@@ -150,6 +151,14 @@ export default async function AuthorProfile({ params }: { params: Promise<Params
             {author.title ? (
               <p className="mt-4 font-[family-name:var(--font-inter)] text-sm uppercase tracking-[0.18em] text-[var(--color-burgundy)]">
                 {author.title}
+              </p>
+            ) : null}
+            {/* Editorial team email, per the 22/11/2026 brief (R55). */}
+            {slug === EDITORIAL_TEAM.slug ? (
+              <p className="mt-3 font-[family-name:var(--font-inter)] text-sm text-[var(--color-ink-muted)]">
+                <a href={`mailto:${EDITORIAL_TEAM.email}`} className="editorial-link hover:text-[var(--color-burgundy)]">
+                  {EDITORIAL_TEAM.email}
+                </a>
               </p>
             ) : null}
 
