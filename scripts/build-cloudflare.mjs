@@ -47,4 +47,18 @@ const result = spawnSync(process.execPath, [command, 'build', ...(environment ? 
   cwd: root, env, stdio: 'inherit',
 })
 if (result.error) throw result.error
-process.exit(result.status ?? 1)
+if (result.status !== 0) process.exit(result.status ?? 1)
+// Same guard build-worktree.ps1 ran locally, so CI (Workers Builds) checks it too: the Worker bundle
+// must carry the 100,000-iteration PBKDF2 patch and never Payload's stock 600,000.
+{
+  const handler = path.join(root, '.open-next/server-functions/default/handler.mjs')
+  const bundle = readFileSync(handler, 'utf8')
+  const at = bundle.indexOf('pbkdf2-sha256-v1:"')
+  const segment = at < 0 ? '' : bundle.slice(at, at + 2500)
+  if (at < 0 || !/iterations:\s*1e5/.test(segment) || /iterations:\s*6e5/.test(bundle)) {
+    console.error('Build stopped: the Worker bundle does not carry the PBKDF2 100,000-iteration patch.')
+    process.exit(5)
+  }
+  console.log('PBKDF2 bundle check: OK (1e5)')
+}
+process.exit(0)
