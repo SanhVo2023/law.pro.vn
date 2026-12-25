@@ -1,0 +1,8 @@
+{
+  "name": "@swc/core",
+  "version": "1.16.32-stub.0",
+  "private": true,
+  "description": "Stand-in for @swc/core. next-intl's plugin requires it only for message extraction, which this site does not use; the real 1.16 native addon cannot load on Cloudflare Workers Builds.",
+  "main": "index.js",
+  "license": "MIT"
+}
